@@ -21,7 +21,7 @@
 ## 技术栈
 
 - **前端**: Next.js 16 + React 19 + Tailwind CSS + SWR
-- **后端**: Python + FastAPI + SQLAlchemy + aiosqlite
+- **后端**: Python + FastAPI + SQLAlchemy + aiosqlite（另有 Rust + Axum 的镜像实现，见 `rust-backend/` 与 `docker-compose.rust.yml`）
 - **桌面**: pywebview（系统原生 WebView）
 - **AI 模型**: Agnes AI（图片 / 视频 / LLM）
 
@@ -73,14 +73,16 @@ python run.py
 # 访问 http://localhost:5180
 ```
 
-### 方式三：打包为桌面客户端
+### 方式三：打包为桌面客户端（Windows）
 
-```bash
-# 完成"方式二"的步骤后
-pip install pyinstaller
-pyinstaller --noconfirm build_exe.spec
-# 生成 dist/baimo-studio.exe
+```bat
+:: 完成"方式二"的步骤后，在仓库根目录运行打包脚本
+build_exe.bat
+:: 脚本依次：构建前端 → 拷贝到 backend/static → PyInstaller 打包
+:: 输出 dist\baimo-studio.exe
 ```
+
+> 注意：`build_exe.bat` 最后一步依赖 `build_exe.spec`，该文件未随仓库提供，需按 PyInstaller 文档自行生成后放到仓库根目录。
 
 ## 配置说明
 
@@ -115,10 +117,15 @@ baimo-studio/
 │   │   ├── hooks/        # 自定义 Hooks
 │   │   └── lib/          # 工具函数、API 客户端
 │   └── package.json      # Node.js 依赖
-├── docker-compose.yml    # Docker 部署
+├── rust-backend/         # Rust + Axum 后端（Python 后端的镜像实现）
+│   ├── src/              # handlers / routes / services / auth / middleware
+│   ├── migrations/       # 数据库迁移
+│   └── Cargo.toml        # Rust 依赖
+├── docker-compose.yml    # Docker 部署（Python 后端）
+├── docker-compose.rust.yml  # Docker 部署（Rust 后端）
 ├── Dockerfile            # 多阶段构建
-├── build_exe.spec        # PyInstaller 打包配置
-└── LICENSE               # MIT 许可证
+├── build_exe.bat         # Windows 打包脚本（需自备 build_exe.spec）
+└── LICENSE               # GPL-3.0 许可证
 ```
 
 ## API 端点

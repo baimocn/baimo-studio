@@ -66,9 +66,7 @@ agnes-platform/
 │   │   │   └── utils.ts               # 通用工具函数
 │   │   └── types/
 │   │       └── index.ts               # TypeScript 类型定义
-│   ├── middleware.ts                   # 路由保护（Token 校验重定向）
 │   ├── next.config.ts
-│   ├── tailwind.config.ts
 │   └── package.json
 │
 ├── backend/                           # FastAPI 后端
@@ -110,11 +108,7 @@ agnes-platform/
 │   │       ├── exceptions.py          # 自定义异常
 │   │       └── dependencies.py        # FastAPI 依赖注入
 │   │
-│   ├── tests/                         # 测试
-│   │   ├── conftest.py
-│   │   ├── test_image.py
-│   │   ├── test_video.py
-│   │   └── test_auth.py
+│   ├── tests/                         # 测试（暂无测试用例，仅 __init__.py）
 │   │
 │   ├── requirements.txt
 │   ├── Dockerfile
@@ -335,6 +329,8 @@ export const isLoggedIn = () => !!getToken()
 
 ### 8.3 路由保护
 
+> 注：以下为设计稿，仓库内尚未实现（无 `middleware.ts` 文件）。
+
 ```typescript
 // middleware.ts — Next.js Edge Middleware
 export function middleware(request) {
@@ -348,6 +344,8 @@ export function middleware(request) {
 ---
 
 ## 9. 认证流程
+
+> 注：Python 后端的 `app/api/auth.py` 尚未在 `main.py` 中挂载，下述流程为设计目标；Rust 后端（`rust-backend/src/auth`）已有对应实现。
 
 ```
 注册 → POST /api/auth/register → 201 Created
