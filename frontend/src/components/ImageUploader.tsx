@@ -9,21 +9,8 @@ interface Props {
   emptyHint?: string
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || ""
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp", "image/svg+xml"]
 const MAX_FILE_SIZE_MB = 20
-
-async function uploadToBackend(file: File): Promise<string> {
-  const form = new FormData()
-  form.append("file", file)
-  const res = await fetch(`${API_BASE}/api/image/upload`, { method: "POST", body: form })
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: "上传失败" }))
-    throw new Error(err.detail || "上传失败")
-  }
-  const data = await res.json()
-  return data.url as string
-}
 
 export default function ImageUploader({ onUpload, onError, emptyHint }: Props) {
   const [preview, setPreview] = useState<string | null>(null)
@@ -48,17 +35,9 @@ export default function ImageUploader({ onUpload, onError, emptyHint }: Props) {
       setPreview(blobUrl)
 
       try {
-<<<<<<< HEAD
-        const url = await uploadToBackend(file)
-        onUpload(url)
-      } catch (err) {
-        if (onError) onError(err instanceof Error ? err.message : "图片上传失败")
-=======
-
         onUpload(file)
       } catch {
         if (onError) onError("图片读取失败，请重试")
->>>>>>> fed6557 (fix: add missing API endpoints and improve error handling)
       } finally {
         setLoading(false)
       }

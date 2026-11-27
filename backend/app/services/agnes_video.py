@@ -13,7 +13,6 @@ from .base import AgnesBaseService
 
 logger = logging.getLogger("baimo")
 
-<<<<<<< HEAD
 # 前端 mode 到 API mode 的映射
 _MODE_MAP = {
     "text2video": None,      # 文生视频不需要传 mode
@@ -21,7 +20,7 @@ _MODE_MAP = {
     "keyframes": "keyframes",
     "multi-image": None,     # 多图通过 extra_body.image 自动推断
 }
-=======
+
 UPLOAD_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "uploads"
 
 
@@ -56,7 +55,6 @@ def _resolve_image_url(image_url: str) -> str:
     logger.info(f"Created data URI: {len(data_uri)} chars")
     
     return data_uri
->>>>>>> fed6557 (fix: add missing API endpoints and improve error handling)
 
 
 class AgnesVideoService(AgnesBaseService):
@@ -94,21 +92,15 @@ class AgnesVideoService(AgnesBaseService):
             logger.info(f"Keyframes resolved: {len(resolved)} images")
             payload["extra_body"] = {"image": resolved, "mode": "keyframes"}
         elif image_url and isinstance(image_url, list):
-<<<<<<< HEAD
             # 多图视频：图片放在 extra_body
-            payload["extra_body"] = {"image": image_url}
-        elif image_url:
-            # 单图生视频：image 放在顶层
-            payload["image"] = image_url
-=======
             resolved = [_resolve_image_url(u) for u in image_url]
             logger.info(f"Multi-image resolved: {len(resolved)} images")
             payload["extra_body"] = {"image": resolved}
         elif image_url:
+            # 单图生视频：image 放在顶层
             resolved = _resolve_image_url(image_url) if isinstance(image_url, str) else image_url
             logger.info(f"Single image resolved: {type(resolved)}")
             payload["image"] = resolved
->>>>>>> fed6557 (fix: add missing API endpoints and improve error handling)
 
         return payload
 
@@ -193,7 +185,6 @@ class AgnesVideoService(AgnesBaseService):
         }
 
         if status_val == "completed":
-<<<<<<< HEAD
             # 官方文档明确：视频 URL 在 remixed_from_video_id 字段
             video_url = data.get("remixed_from_video_id")
             if not video_url:
@@ -202,8 +193,5 @@ class AgnesVideoService(AgnesBaseService):
             result["video_url"] = video_url
         elif status_val == "failed":
             result["error"] = data.get("error") or data.get("message") or "视频生成失败"
-=======
-            result["video_url"] = data.get("remixed_from_video_id") or data.get("video_url") or data.get("url")
->>>>>>> fed6557 (fix: add missing API endpoints and improve error handling)
 
         return result

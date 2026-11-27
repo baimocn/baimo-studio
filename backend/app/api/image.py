@@ -7,15 +7,10 @@ import base64
 import logging
 
 import httpx
-<<<<<<< HEAD
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
-=======
-from fastapi import APIRouter, Depends, HTTPException, Query
-from fastapi import UploadFile, File
 from pathlib import Path
 import uuid
 from PIL import Image
->>>>>>> fed6557 (fix: add missing API endpoints and improve error handling)
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
